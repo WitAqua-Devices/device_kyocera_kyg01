@@ -102,13 +102,13 @@ void OverrideCarrierProperties() {
         /* Motorola One 5G */
         for (const auto& source : RO_PROP_SOURCES) {
             ro_prop_override(source, "device", "nairo", true);
-            ro_prop_override(source, "model", "motorola one 5G", true);
+            ro_prop_override(source, "model", "kyocera one 5G", true);
         }
     } else if (bootsku == "XT2075-2") {
         /* Motorola One 5G (AT&T) */
         for (const auto& source : RO_PROP_SOURCES) {
             ro_prop_override(source, "device", "nairo", true);
-            ro_prop_override(source, "model", "motorola one 5G", true);
+            ro_prop_override(source, "model", "kyocera one 5G", true);
         }
     } else if (bootsku == "XT2075-3") {
         /* Moto G 5G Plus (EURO) */
@@ -125,16 +125,16 @@ void OverrideCarrierProperties() {
                 ro_prop_override(source, "device", "kiev", true);
                 ro_prop_override(
                         source, "fingerprint",
-                        "motorola/kiev_t/kiev:11/RZKS31.Q3-45-16-3-11/49e278:user/release-keys",
+                        "kyocera/kiev_t/kiev:11/RZKS31.Q3-45-16-3-11/49e278:user/release-keys",
                         true);
-                ro_prop_override(source, "model", "motorola one 5G ace", true);
+                ro_prop_override(source, "model", "kyocera one 5G ace", true);
                 ro_prop_override(source, "name", "kiev_t", true);
             }
         } else {
             /* Motorola One 5G Ace (RETUS) */
             for (const auto& source : RO_PROP_SOURCES) {
                 ro_prop_override(source, "device", "kiev", true);
-                ro_prop_override(source, "model", "motorola one 5G ace", true);
+                ro_prop_override(source, "model", "kyocera one 5G ace", true);
             }
         }
     } else if (bootsku == "XT2113-3") {
@@ -147,19 +147,19 @@ void OverrideCarrierProperties() {
         /* Motorola One 5G Ace (AT&T) */
         for (const auto& source : RO_PROP_SOURCES) {
             ro_prop_override(source, "device", "kiev", true);
-            ro_prop_override(source, "model", "motorola one 5G ace", true);
+            ro_prop_override(source, "model", "kyocera one 5G ace", true);
         }
     } else if (bootsku == "XT2071-3") {
         /* Motorola Razr 5G (RETUS) */
         for (const auto& source : RO_PROP_SOURCES) {
             ro_prop_override(source, "device", "smith", true);
-            ro_prop_override(source, "model", "motorola razr (2020)", true);
+            ro_prop_override(source, "model", "kyocera razr (2020)", true);
         }
     } else if (bootsku == "XT2071-4") {
         /* Motorola Razr 5G (RETEU) */
         for (const auto& source : RO_PROP_SOURCES) {
             ro_prop_override(source, "device", "smith", true);
-            ro_prop_override(source, "model", "motorola razr 5G", true);
+            ro_prop_override(source, "model", "kyocera razr 5G", true);
         }
     } else if (bootsku == "XT2071-5") {
         std::string carrier = GetProperty("ro.boot.carrier", "");
@@ -170,22 +170,22 @@ void OverrideCarrierProperties() {
                 ro_prop_override(source, "device", "smith", true);
                 ro_prop_override(
                         source, "fingerprint",
-                        "motorola/smith_t/smith:12/S2PS32M.57-23-31/82a27f:user/release-keys",
+                        "kyocera/smith_t/smith:12/S2PS32M.57-23-31/82a27f:user/release-keys",
                         true);
-                ro_prop_override(source, "model", "motorola razr (2020)", true);
+                ro_prop_override(source, "model", "kyocera razr (2020)", true);
                 ro_prop_override(source, "name", "smith_t", true);
             }
         } else {
             for (const auto& source : RO_PROP_SOURCES) {
                 ro_prop_override(source, "device", "smith", true);
-                ro_prop_override(source, "model", "motorola razr 5G", true);
+                ro_prop_override(source, "model", "kyocera razr 5G", true);
             }
         }
     } else if (bootsku == "XT2063-3") {
         /* Motorola Edge (2021) */
         for (const auto& source : RO_PROP_SOURCES) {
             ro_prop_override(source, "device", "racer", true);
-            ro_prop_override(source, "model", "motorola edge", true);
+            ro_prop_override(source, "model", "kyocera edge", true);
         }
     }
 }

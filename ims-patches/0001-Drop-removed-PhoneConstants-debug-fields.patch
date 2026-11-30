@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kailua <kailua@project2by2.jp>
+Date: Wed, 02 Dec 2026 06:38:15 +0900
+Subject: [PATCH] ims: Drop removed PhoneConstants debug fields
+
+PhoneConstants.SENSITIVE / VDEBUG no longer exist in the framework,
+so the stock ims.apk fails to resolve them. Hardcode them to false.
+
+---
+diff --git a/smali/com/qualcomm/ims/utils/Log.smali b/smali/com/qualcomm/ims/utils/Log.smali
+index 974669e..377ca7e 100644
+--- a/smali/com/qualcomm/ims/utils/Log.smali
++++ b/smali/com/qualcomm/ims/utils/Log.smali
+@@ -20,7 +20,7 @@
+     .locals 2
+ 
+     .line 32
+-    sget-boolean v0, Lcom/android/internal/telephony/PhoneConstants;->SENSITIVE:Z
++    const/4 v0, 0x0
+ 
+     sput-boolean v0, Lcom/qualcomm/ims/utils/Log;->FORCE_DEBUG:Z
+ 
+diff --git a/smali/org/codeaurora/ims/parser/ConfInfo.smali b/smali/org/codeaurora/ims/parser/ConfInfo.smali
+index 4cb4600..3e5553d 100644
+--- a/smali/org/codeaurora/ims/parser/ConfInfo.smali
++++ b/smali/org/codeaurora/ims/parser/ConfInfo.smali
+@@ -56,7 +56,7 @@
+     .locals 1
+ 
+     .line 43
+-    sget-boolean v0, Lcom/android/internal/telephony/PhoneConstants;->VDEBUG:Z
++    const/4 v0, 0x0
+ 
+     sput-boolean v0, Lorg/codeaurora/ims/parser/ConfInfo;->debug:Z
+ 

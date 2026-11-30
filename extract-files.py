@@ -18,8 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/motorola/sm7250-common',
-    'hardware/motorola',
+    'device/kyocera/kyg01',
     'hardware/qcom-caf/sm8250',
     'hardware/qcom-caf/wlan',
     'vendor/qcom/opensource/dataservices',
@@ -53,11 +52,20 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
+    'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
+        .sig_replace('13 0A 00 94', '1F 20 03 D5'),
+    'vendor/bin/hw/vendor.qti.hardware.vibrator.service.kyocera': blob_fixup()
+        .replace_needed('android.hardware.vibrator-V1-ndk_platform.so', 'android.hardware.vibrator-V1-ndk.so')
+        .replace_needed('vendor.qti.hardware.vibrator.impl.so', 'vendor.qti.hardware.vibrator.impl.kyocera.so'),
+    'vendor/etc/init/vendor.qti.hardware.vibrator.service.kyocera.rc': blob_fixup()
+        .regex_replace('vendor.qti.hardware.vibrator.service', 'vendor.qti.hardware.vibrator.service.kyocera'),
+    'vendor/lib64/vendor.qti.hardware.vibrator.impl.kyocera.so': blob_fixup()
+        .replace_needed('android.hardware.vibrator-V1-ndk_platform.so', 'android.hardware.vibrator-V1-ndk.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'sm7250-common',
-    'motorola',
+    'kyg01',
+    'kyocera',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,

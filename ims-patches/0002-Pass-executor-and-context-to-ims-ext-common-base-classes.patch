@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kailua <kailua@project2by2.jp>
+Date: Wed, 02 Dec 2026 18:37:09 +0900
+Subject: [PATCH] ims: Pass executor and context to ims-ext-common base classes
+
+The stock ims.apk was built against an ims-ext-common whose
+QtiImsExtBase / *ControllerBase classes only had no-arg constructors.
+LineageOS ims-ext-common only provides (Executor, Context) constructors,
+so ImsServiceSub / QtiImsExtService crash with NoSuchMethodError.
+
+Use ConcurrentUtils.DIRECT_EXECUTOR to keep the old synchronous
+behaviour, and pass the context each subclass already receives.
+
+---
+diff --git a/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali b/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali
+index e5316af..e208dd7 100644
+--- a/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali
++++ b/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali
+@@ -37,7 +37,9 @@
+     .param p2, "context"    # Landroid/content/Context;
+ 
+     .line 71
+-    invoke-direct {p0}, Lorg/codeaurora/ims/CrsCrbtControllerBase;-><init>()V
++    sget-object v0, Lcom/android/internal/util/ConcurrentUtils;->DIRECT_EXECUTOR:Ljava/util/concurrent/Executor;
++
++    invoke-direct {p0, v0, p2}, Lorg/codeaurora/ims/CrsCrbtControllerBase;-><init>(Ljava/util/concurrent/Executor;Landroid/content/Context;)V
+ 
+     .line 25
+     new-instance v0, Ljava/util/HashMap;
+diff --git a/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali b/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali
+index e085cef..1e2754f 100644
+--- a/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali
++++ b/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali
+@@ -69,7 +69,9 @@
+     .param p4, "looper"    # Landroid/os/Looper;
+ 
+     .line 56
+-    invoke-direct {p0}, Lorg/codeaurora/ims/ImsMultiIdentityControllerBase;-><init>()V
++    sget-object v0, Lcom/android/internal/util/ConcurrentUtils;->DIRECT_EXECUTOR:Ljava/util/concurrent/Executor;
++
++    invoke-direct {p0, v0, p3}, Lorg/codeaurora/ims/ImsMultiIdentityControllerBase;-><init>(Ljava/util/concurrent/Executor;Landroid/content/Context;)V
+ 
+     .line 39
+     new-instance v0, Lorg/codeaurora/ims/ImsMultiIdentityImpl$1;
+diff --git a/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali b/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali
+index 8bf94c4..b70c62f 100644
+--- a/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali
++++ b/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali
+@@ -22,7 +22,9 @@
+     .param p2, "context"    # Landroid/content/Context;
+ 
+     .line 35
+-    invoke-direct {p0}, Lorg/codeaurora/ims/ImsScreenShareControllerBase;-><init>()V
++    sget-object v0, Lcom/android/internal/util/ConcurrentUtils;->DIRECT_EXECUTOR:Ljava/util/concurrent/Executor;
++
++    invoke-direct {p0, v0, p2}, Lorg/codeaurora/ims/ImsScreenShareControllerBase;-><init>(Ljava/util/concurrent/Executor;Landroid/content/Context;)V
+ 
+     .line 26
+     new-instance v0, Lorg/codeaurora/ims/ImsScreenShareControllerImpl$1;
+diff --git a/smali/org/codeaurora/ims/QtiImsExt.smali b/smali/org/codeaurora/ims/QtiImsExt.smali
+index 399eab5..d7b0483 100644
+--- a/smali/org/codeaurora/ims/QtiImsExt.smali
++++ b/smali/org/codeaurora/ims/QtiImsExt.smali
+@@ -37,7 +37,9 @@
+ 
+     .line 32
+     .local p2, "serviceSub":Ljava/util/List;, "Ljava/util/List<Lorg/codeaurora/ims/ImsServiceSub;>;"
+-    invoke-direct {p0}, Lorg/codeaurora/ims/QtiImsExtBase;-><init>()V
++    sget-object v0, Lcom/android/internal/util/ConcurrentUtils;->DIRECT_EXECUTOR:Ljava/util/concurrent/Executor;
++
++    invoke-direct {p0, v0, p1}, Lorg/codeaurora/ims/QtiImsExtBase;-><init>(Ljava/util/concurrent/Executor;Landroid/content/Context;)V
+ 
+     .line 26
+     const-string v0, "android.permission.MODIFY_PHONE_STATE"

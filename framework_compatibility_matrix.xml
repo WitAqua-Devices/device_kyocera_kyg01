@@ -1,0 +1,30 @@
+<compatibility-matrix version="2.0" type="framework">
+    <hal format="hidl" optional="true">
+        <name>vendor.kyocera.hardware.fingerprints</name>
+        <version>1.0</version>
+        <interface>
+            <name>IVendorBiometricsFingerprint</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.kyocera.hardware.sensors</name>
+        <version>1.0</version>
+        <interface>
+            <name>IMotionDetectSensorExt</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>IProximitySensorExt</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>ISensorsExt</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>IUnderwaterDetectSensorExt</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>
