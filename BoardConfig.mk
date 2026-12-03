@@ -171,6 +171,9 @@ include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include hardware/sony/timekeep/sepolicy/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
+# Vendor SPL
+VENDOR_SECURITY_PATCH := 2023-05-01
+
 # Verified Boot
 BOARD_AVB_ENABLE := true
 
