@@ -1,0 +1,8 @@
+allow hal_secure_element_default nfc_device:chr_file rw_file_perms;
+allow hal_secure_element_default secure_element_device:chr_file rw_file_perms;
+
+hal_client_domain(hal_secure_element_default, hal_nfc)
+binder_call(hal_secure_element_default, hal_nfc_default)
+
+allow hal_secure_element_default libpredtm_so_exec:file { r_file_perms execute };
+unix_socket_connect(hal_secure_element_default, lkspad, lkspad)

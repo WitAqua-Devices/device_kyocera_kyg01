@@ -1,0 +1,13 @@
+# lkspad
+type libpredtm_so_exec, exec_type, vendor_file_type, file_type;
+type pstore, file_type;
+
+# Logs
+type logwork_file, file_type;
+
+# Sensors
+type sensor_autocal, file_type, data_file_type;
+type sensor_fw, file_type, data_file_type;
+type sensor_gyro_offset, file_type, data_file_type;
+type sensor_mag_offset, file_type, data_file_type;
+type sensor_pedo_ebuf_log, file_type, data_file_type;

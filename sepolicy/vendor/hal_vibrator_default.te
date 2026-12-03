@@ -1,0 +1,5 @@
+allow hal_vibrator_default block_device:dir search;
+allow hal_vibrator_default dnand_device:blk_file rw_file_perms;
+
+allow hal_vibrator_default libpredtm_so_exec:file { r_file_perms execute };
+unix_socket_connect(hal_vibrator_default, lkspad, lkspad)

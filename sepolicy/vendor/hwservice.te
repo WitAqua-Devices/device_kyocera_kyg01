@@ -1,0 +1,8 @@
+# Fingerprint
+type vendor_biometrics_fingerprint_hwservice, hwservice_manager_type;
+
+# Sensors
+type hal_mdsensorsext_hwservice, hwservice_manager_type;
+type hal_proxsensorext_hwservice, hwservice_manager_type;
+type hal_sensorsext_hwservice, hwservice_manager_type;
+type hal_uwdsensorsext_hwservice, hwservice_manager_type;

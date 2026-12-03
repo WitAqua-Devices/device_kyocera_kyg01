@@ -1,0 +1,4 @@
+allow init {
+    logwork_file
+    pstore
+}:dir mounton;

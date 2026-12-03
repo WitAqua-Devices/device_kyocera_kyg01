@@ -1,0 +1,33 @@
+allow hal_sensors_default {
+    als_sensor_device
+    dailys_iwifi_device
+    dailys_pedom_device
+    dailys_vehicle_device
+    kc_motion_device
+    ps_sensor_device
+    vhdetect_device
+}:chr_file rw_file_perms;
+allow hal_sensors_default iio_device:chr_file rw_file_perms;
+
+allow hal_sensors_default sysfs:dir r_dir_perms;
+allow hal_sensors_default sysfs:file rw_file_perms;
+
+allow hal_sensors_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+
+allow hal_sensors_default vendor_sensors_vendor_data_file:dir rw_dir_perms;
+allow hal_sensors_default vendor_sensors_vendor_data_file:file create_file_perms;
+allow hal_sensors_default {
+    sensor_autocal
+    sensor_fw
+    sensor_gyro_offset
+    sensor_mag_offset
+    sensor_pedo_ebuf_log
+}:file rw_file_perms;
+
+add_hwservice(hal_sensors_default, hal_mdsensorsext_hwservice)
+add_hwservice(hal_sensors_default, hal_proxsensorext_hwservice)
+add_hwservice(hal_sensors_default, hal_sensorsext_hwservice)
+add_hwservice(hal_sensors_default, hal_uwdsensorsext_hwservice)
+
+allow hal_sensors_default libpredtm_so_exec:file { r_file_perms execute };
+unix_socket_connect(hal_sensors_default, lkspad, lkspad)

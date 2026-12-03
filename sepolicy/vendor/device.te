@@ -1,0 +1,23 @@
+# Audio
+type dnand_device, dev_type;
+type i2c_devices, dev_type;
+
+# lkspad
+type bfss_partition, dev_type;
+
+# Logs
+type kittingbackup_block_device, dev_type;
+type logwork_block_device, dev_type;
+
+# Sensors
+type als_sensor_device, dev_type;
+type dailys_iwifi_device, dev_type;
+type dailys_pedom_device, dev_type;
+type dailys_vehicle_device, dev_type;
+type gs_sensor_device, dev_type;
+type kc_motion_device, dev_type;
+type ps_sensor_device, dev_type;
+type sensor_log_device, dev_type;
+type tapdetect_device, dev_type;
+type underwater_detect_device, dev_type;
+type vhdetect_device, dev_type;

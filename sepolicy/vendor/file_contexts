@@ -3,3 +3,55 @@
 
 # Vibrator
 /vendor/bin/hw/vendor\.qti\.hardware\.vibrator\.service\.kyocera      u:object_r:hal_vibrator_default_exec:s0
+
+# Audio
+/dev/kaudio                                     u:object_r:audio_device:s0
+/dev/block/by-name/dnand        u:object_r:dnand_device:s0
+/dev/i2c-[0-9]                           u:object_r:i2c_devices:s0
+
+# Fingerprint
+/(vendor|system/vendor)/bin/hw/vendor\.kyocera\.hardware\.fingerprints@1\.0-service u:object_r:hal_fingerprint_default_exec:s0
+
+# lkspad
+/(vendor|system/vendor)/bin/lkspad u:object_r:lkspad_exec:s0
+/dev/socket/lkspad u:object_r:lkspad_socket:s0
+/mnt/vendor/pstore(/.*)? u:object_r:pstore:s0
+/dev/block/platform/bootdevice/by-name/bfss1 u:object_r:bfss_partition:s0
+/dev/block/platform/bootdevice/by-name/bfss2 u:object_r:bfss_partition:s0
+/(vendor|system/vendor)/lib/libpredtm.so u:object_r:libpredtm_so_exec:s0
+/(vendor|system/vendor)/lib64/libpredtm.so u:object_r:libpredtm_so_exec:s0
+/(vendor|system/vendor)/lib/libpredtm_hw.so u:object_r:libpredtm_so_exec:s0
+/(vendor|system/vendor)/lib64/libpredtm_hw.so u:object_r:libpredtm_so_exec:s0
+
+# Logs
+/dev/block/bootdevice/by-name/logwork u:object_r:logwork_block_device:s0
+/dev/block/platform/soc/1d84000.ufshc/by-name/kittingbackup u:object_r:kittingbackup_block_device:s0
+/mnt/vendor/logwork(/.*)? u:object_r:logwork_file:s0
+
+# NFC / Secure element
+/dev/p73               u:object_r:secure_element_device:s0
+/dev/p73_2             u:object_r:secure_element_device:s0
+/dev/pi4io             u:object_r:nfc_device:s0
+/dev/pn553             u:object_r:nfc_device:s0
+/dev/pn553_2           u:object_r:nfc_device:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.secure_element-service\.nxp u:object_r:hal_secure_element_default_exec:s0
+
+# Sensors
+/(vendor|system/vendor)/bin/hw/vendor\.kyocera\.hardware\.sensors@1\.0-service u:object_r:hal_sensors_default_exec:s0
+/(vendor|system/vendor)/bin/init\.kc\.sensor\.sh                u:object_r:sensors_init_shell_exec:s0
+/dev/als_sensor                                 u:object_r:als_sensor_device:s0
+/dev/dailys_io_iwifi                            u:object_r:dailys_iwifi_device:s0
+/dev/dailys_io_pedom                            u:object_r:dailys_pedom_device:s0
+/dev/dailys_io_vehicle                          u:object_r:dailys_vehicle_device:s0
+/dev/gs_sensor                                  u:object_r:gs_sensor_device:s0
+/dev/kc_motion_sensor_io                        u:object_r:kc_motion_device:s0
+/dev/ps_sensor                                  u:object_r:ps_sensor_device:s0
+/dev/sensor_log                                 u:object_r:sensor_log_device:s0
+/dev/tapdetect                                  u:object_r:tapdetect_device:s0
+/dev/underwater_detect                          u:object_r:underwater_detect_device:s0
+/dev/vhdetect_io                                u:object_r:vhdetect_device:s0
+/data/vendor/sensors/acc_auto_cal.cfg           u:object_r:sensor_autocal:s0
+/data/vendor/sensors/gyro_offset.cfg            u:object_r:sensor_gyro_offset:s0
+/data/vendor/sensors/mag_offsets.cfg            u:object_r:sensor_mag_offset:s0
+/data/vendor/sensors/pedo_ebuf_log.txt          u:object_r:sensor_pedo_ebuf_log:s0
+/data/vendor/sensors/sensorFirmware.bin         u:object_r:sensor_fw:s0

@@ -1,0 +1,2 @@
+allow vendor_thermal-engine block_device:dir search;
+allow vendor_thermal-engine dnand_device:blk_file rw_file_perms;

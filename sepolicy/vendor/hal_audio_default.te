@@ -1,0 +1,5 @@
+allow hal_audio_default block_device:dir search;
+allow hal_audio_default dnand_device:blk_file rw_file_perms;
+
+allow hal_audio_default libpredtm_so_exec:file { r_file_perms execute };
+unix_socket_connect(hal_audio_default, lkspad, lkspad)

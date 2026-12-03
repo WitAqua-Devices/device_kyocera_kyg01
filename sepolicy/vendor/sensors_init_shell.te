@@ -1,0 +1,37 @@
+type sensors_init_shell, domain;
+type sensors_init_shell_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(sensors_init_shell)
+
+allow sensors_init_shell vendor_shell_exec:file rx_file_perms;
+allow sensors_init_shell vendor_toolbox_exec:file rx_file_perms;
+
+allow sensors_init_shell self:capability { chown fowner fsetid };
+
+allow sensors_init_shell sysfs:dir r_dir_perms;
+allow sensors_init_shell sysfs:file { rw_file_perms setattr };
+
+allow sensors_init_shell iio_device:chr_file { rw_file_perms setattr };
+allow sensors_init_shell {
+    als_sensor_device
+    dailys_iwifi_device
+    dailys_pedom_device
+    dailys_vehicle_device
+    gs_sensor_device
+    kc_motion_device
+    ps_sensor_device
+    sensor_log_device
+    tapdetect_device
+    underwater_detect_device
+    vhdetect_device
+}:chr_file rw_file_perms;
+
+allow sensors_init_shell {
+    sensor_autocal
+    sensor_fw
+    sensor_gyro_offset
+    sensor_mag_offset
+    sensor_pedo_ebuf_log
+}:file rw_file_perms;
+
+get_prop(sensors_init_shell, vendor_default_prop)

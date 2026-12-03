@@ -1,0 +1,4 @@
+allow fsck {
+    kittingbackup_block_device
+    logwork_block_device
+}:blk_file rw_file_perms;

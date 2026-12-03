@@ -1,0 +1,4 @@
+binder_call(hal_nfc_default, hal_secure_element_default)
+
+allow hal_nfc_default libpredtm_so_exec:file { r_file_perms execute };
+unix_socket_connect(hal_nfc_default, lkspad, lkspad)
