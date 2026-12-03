@@ -1,0 +1,9 @@
+on init
+    # Glove Mode
+    chown system system /sys/bus/i2c/devices/i2c-1/1-0024/glove_mode
+    chmod 0660 /sys/bus/i2c/devices/i2c-1/1-0024/glove_mode
+
+service vendor.touch-hal /vendor/bin/hw/vendor.lineage.touch-service.kyg01
+    class hal
+    user system
+    group system

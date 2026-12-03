@@ -11,3 +11,6 @@ type sensor_fw, file_type, data_file_type;
 type sensor_gyro_offset, file_type, data_file_type;
 type sensor_mag_offset, file_type, data_file_type;
 type sensor_pedo_ebuf_log, file_type, data_file_type;
+
+# Touch
+type sysfs_touch, fs_type, sysfs_type;

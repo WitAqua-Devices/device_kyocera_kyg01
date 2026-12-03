@@ -324,8 +324,8 @@ PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
 # Touch
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/double-tap.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/double-tap.kl
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch-service.kyg01
 
 # TimeKeep
 PRODUCT_PACKAGES += \
