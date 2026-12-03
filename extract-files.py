@@ -61,6 +61,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('vendor.qti.hardware.vibrator.service', 'vendor.qti.hardware.vibrator.service.kyocera'),
     'vendor/lib64/vendor.qti.hardware.vibrator.impl.kyocera.so': blob_fixup()
         .replace_needed('android.hardware.vibrator-V1-ndk_platform.so', 'android.hardware.vibrator-V1-ndk.so'),
+    'vendor/etc/libnfc-nxp.conf': blob_fixup()
+        .regex_replace(r'(DEFAULT_ISODEP_ROUTE\s*=\s*)0x01\b', r'\g<1>0xC0')
+        .regex_replace(r'(DEFAULT_SYS_CODE_ROUTE\s*=\s*)0x01\b', r'\g<1>0xC0')
+        .regex_replace(r'(DEFAULT_OFFHOST_ROUTE\s*=\s*)0x01\b', r'\g<1>0xC0')
+        .regex_replace(r'(OFFHOST_ROUTE_ESE\s*=\s*\{\s*)01\b', r'\g<1>C0')
+        .add_line_if_missing('DEFAULT_NFCF_ROUTE=0xC0'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
