@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from KYG01_jp_kdi-user 12 SKQ1.220303.001 3.190VE.0667.a release-keys
+# All unpinned blobs below are extracted from KYG01_jp_kdi-user 13 TKQ1.221220.001 5.210VE.0711.a release-keys
 # nairo: nairo RPNS31.Q1-51-40-11-4-13 7e3c4
 # pstar: pstar_retcn T1RAA33.39-11-11
 # topaz: topaz V816.0.7.0.UMGMIXM
@@ -446,7 +446,7 @@ vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
 # Felica
-product/app/MobileFeliCaClient/MobileFeliCaClient.apk;PRESIGNED
+product/app/MobileFeliCaClient_JPKI/MobileFeliCaClient_JPKI.apk;PRESIGNED
 product/etc/felica/common.cfg
 product/etc/felica/mfm.cfg
 product/etc/felica/mfs.cfg
@@ -797,6 +797,7 @@ system_ext/lib64/lib-imsvtutils.so
 system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
+system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
 system_ext/priv-app/ims/ims.apk
 vendor/bin/ims_rtp_daemon
 vendor/bin/imsdatadaemon

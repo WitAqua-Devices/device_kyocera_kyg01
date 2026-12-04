@@ -27,5 +27,5 @@ PRODUCT_MODEL := KYG01
 PRODUCT_GMS_CLIENTID_BASE := android-kyocera
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="KYG01_jp_kdi-user 12 SKQ1.220303.001 3.190VE.0667.a release-keys" \
-    BuildFingerprint="KYOCERA/KYG01_jp_kdi/KYG01:12/SKQ1.220303.001/3.190VE.0667.a:user/release-keys"
+    BuildDesc="KYG01_jp_kdi-user 13 TKQ1.221220.001 5.210VE.0711.a release-keys" \
+    BuildFingerprint="KYOCERA/KYG01_jp_kdi/KYG01:13/TKQ1.221220.001/5.210VE.0711.a:user/release-keys"

@@ -13,10 +13,10 @@ behaviour, and pass the context each subclass already receives.
 
 ---
 diff --git a/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali b/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali
-index e5316af..e208dd7 100644
+index 8db0c19..cd5c19a 100644
 --- a/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali
 +++ b/smali/org/codeaurora/ims/CrsCrbtControllerImpl.smali
-@@ -37,7 +37,9 @@
+@@ -45,7 +45,9 @@
      .param p2, "context"    # Landroid/content/Context;
  
      .line 71
@@ -28,10 +28,10 @@ index e5316af..e208dd7 100644
      .line 25
      new-instance v0, Ljava/util/HashMap;
 diff --git a/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali b/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali
-index e085cef..1e2754f 100644
+index 750f949..8f1c6b3 100644
 --- a/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali
 +++ b/smali/org/codeaurora/ims/ImsMultiIdentityImpl.smali
-@@ -69,7 +69,9 @@
+@@ -117,7 +117,9 @@
      .param p4, "looper"    # Landroid/os/Looper;
  
      .line 56
@@ -43,10 +43,10 @@ index e085cef..1e2754f 100644
      .line 39
      new-instance v0, Lorg/codeaurora/ims/ImsMultiIdentityImpl$1;
 diff --git a/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali b/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali
-index 8bf94c4..b70c62f 100644
+index 1ff717f..a20c0b4 100644
 --- a/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali
 +++ b/smali/org/codeaurora/ims/ImsScreenShareControllerImpl.smali
-@@ -22,7 +22,9 @@
+@@ -30,7 +30,9 @@
      .param p2, "context"    # Landroid/content/Context;
  
      .line 35
@@ -58,7 +58,7 @@ index 8bf94c4..b70c62f 100644
      .line 26
      new-instance v0, Lorg/codeaurora/ims/ImsScreenShareControllerImpl$1;
 diff --git a/smali/org/codeaurora/ims/QtiImsExt.smali b/smali/org/codeaurora/ims/QtiImsExt.smali
-index 399eab5..d7b0483 100644
+index 3c86a22..93f9939 100644
 --- a/smali/org/codeaurora/ims/QtiImsExt.smali
 +++ b/smali/org/codeaurora/ims/QtiImsExt.smali
 @@ -37,7 +37,9 @@
