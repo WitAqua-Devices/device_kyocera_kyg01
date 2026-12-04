@@ -1,0 +1,21 @@
+# All unpinned blobs below are extracted from the release mentioned in proprietary-files.txt
+
+abl.img;AB
+aop.img;AB
+bluetooth.img;AB
+core_nhlos.img;AB
+devcfg.img;AB
+dsp.img;AB
+featenabler.img;AB
+hyp.img;AB
+imagefv.img;AB
+keymaster.img;AB
+mdtp.img;AB
+mdtpsecapp.img;AB
+modem.img;AB
+multiimgoem.img;AB
+qupfw.img;AB
+tz.img;AB
+uefisecapp.img;AB
+xbl.img;AB
+xbl_config.img;AB
