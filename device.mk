@@ -169,6 +169,10 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery
 
+# IDC
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/idc/pt_mt.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/pt_mt.idc
+
 # Init
 PRODUCT_PACKAGES += \
     fstab.default \
